@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pump math trainer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Practice fire engine and tanker pump math.">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pump math">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111214;--ink:#f2f2f0;--soft:#1c1e21;--mute:#a9acb1;--line:#33363b;--red:#c81e2c;--redt:#ff7f84;--ok:#d9f21c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:26px}h2{font-size:36px}h3{font-size:25px;margin-top:40px}
+p{margin:8px 0;max-width:62ch}
+header,main,footer{padding-inline:max(16px,calc((100% - 960px)/2))}
+header{background:var(--bg);padding-top:16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav{display:flex;flex-wrap:wrap;margin:8px -12px 0}
+nav a{color:var(--mute);text-decoration:none;font-size:16px;font-weight:600;padding:10px;min-height:44px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);border-color:var(--red)}
+main{padding-block:32px 48px}
+footer{padding-block:20px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+label{display:block;font-weight:600;font-size:15px}
+input,select,button{font:inherit;font-size:17px;min-height:46px;border-radius:8px}
+select,input[type=number]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--red);margin:0}.thr input[type=range],.lines input[type=range]{accent-color:#d9f21c}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0 10px 0 0;accent-color:var(--red)}
+.chk{display:inline-flex;align-items:center;min-height:46px;margin-right:16px;font-size:16px}
+button{border:1px solid var(--red);padding:8px 18px;font-weight:700;cursor:pointer;background:var(--red);color:#fff}
+button.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+button[aria-pressed=true],button.alt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #2f8fe0;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;align-items:center}
+#more{width:auto;margin:0;max-width:100%}
+.panel{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);background:#1c1e21;color:#1d1e20;border-radius:12px;overflow:hidden}
+.panel>svg{display:block;width:100%;height:auto;align-self:center}#gauge{padding:14px}
+.thr{background:var(--soft);color:var(--ink);padding:12px 18px;grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+.thr output{font:700 32px "Barlow Condensed",sans-serif;min-width:96px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:22px 0}
+.read .big{font-size:36px}.read span{color:var(--mute);font-size:15px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:13px 4px;min-height:48px}
+details>div{padding:4px 4px 22px}
+.f{font:700 27px/1.2 "Barlow Condensed",sans-serif;color:var(--redt);margin:2px 0 8px}
+.ex{background:var(--soft);padding:12px 16px;border-radius:8px;margin:14px 0}
+.lines{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.lines>div{background:var(--soft);border-radius:10px;padding:18px}
+.lines .big{font-size:46px}.good{color:var(--ok)}
+.msg{font-size:20px;font-weight:600}
+#q{font-size:23px;line-height:1.4;font-weight:500;margin:24px 0}
+#pf{display:flex;gap:10px;align-items:end;max-width:420px}#pf label{flex:1}
+#fb{min-height:28px;font-weight:700;font-size:19px}#steps{padding-left:22px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) 90px 46px;gap:12px;align-items:center;margin:8px 0;max-width:460px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:15px;font-weight:600}th:first-child,td:first-child{text-align:left;font-weight:600;padding-left:0}
+#sum td:nth-child(2){text-align:left;color:var(--mute)}#sum td:last-child{font-weight:700;white-space:nowrap;font-size:20px}#sum .zero td{color:var(--mute);font-weight:400}
+#sum tr:last-child td{border-bottom:0;border-top:3px solid var(--ink);color:var(--ink)}#sum tr:last-child td:last-child{color:var(--redt);font:700 36px "Barlow Condensed",sans-serif}
+.scroll{overflow-x:auto}ol li{margin:8px 0;max-width:62ch}a{color:var(--redt)}
+.note{font-size:15px;color:var(--mute)}
+@media(max-width:820px){.panel{grid-template-columns:minmax(0,36fr) minmax(0,64fr)}#gauge{padding:6px}}
+@media(max-width:600px){header{position:static}nav a{padding:8px 10px}.read{grid-template-columns:1fr 1fr}.read .big{font-size:30px}table{font-size:15px}th,td{padding:10px 5px}.thr{grid-template-columns:1fr auto;gap:8px}.thr input{grid-column:1/-1;grid-row:2}}
+@media(max-width:480px){.panel{grid-template-columns:minmax(0,1fr)}#gauge{max-width:190px;margin:auto}}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,summary,nav a{touch-action:manipulation}
+@media(display-mode:standalone){.install{display:none}}
+</style></head><body>
+<header><h1>Pump math trainer</h1>
+<nav><a href="#panel">Pump</a><a href="#lines">Lines</a><a href="#governor">Governor</a><a href="#tanker">Tankers</a><a href="#lessons">Lessons</a><a href="#practice">Practice</a><a href="#cheat">Cheat sheet</a></nav></header>
+<main>
+<section id="panel">
+<h2>Pump a line</h2>
+<div class="row" id="pre"></div>
+<div class="panel">
+<svg id="gauge" viewBox="0 0 300 300" role="img" aria-label="Discharge pressure gauge"></svg>
+<svg id="scene" viewBox="0 0 800 350" role="img" aria-label="Engine, hose line and stream"></svg>
+<div class="thr"><label for="thr">Throttle</label><input type="range" id="thr" min="0" max="300" value="110"><output id="thrO"></output></div>
+</div>
+<div class="row"><button class="alt" id="down">−5 psi</button><button class="alt" id="up">+5 psi</button><button id="chk">Check my pressure</button><label class="chk"><input type="checkbox" id="hide">Quiz me: hide the answer</label></div>
+<div class="read" id="read"></div>
+<h3>The math</h3>
+<div id="work"></div>
+<details style="margin-top:28px"><summary>Change hose, nozzle or height</summary><div class="grid">
+<label>Hose<select id="hose"></select></label>
+<label>Length, feet<input type="number" id="len" min="0" max="3000" step="50" value="200"></label>
+<label>Nozzle<select id="noz"></select></label>
+<label>Fog nozzle flow, gpm<input type="number" id="fog" min="10" max="2000" step="5" value="150"></label>
+<label>Nozzle height above pump, feet<input type="number" id="elev" min="-20" max="60" step="5" value="0"></label>
+<label>Appliance<select id="app"><option value="none">None</option><option value="wye">Wye or siamese</option><option value="master">Master stream device</option></select></label>
+<label>Friction coefficient<input type="number" id="coef" min="0" step="0.01" value="15.5"></label>
+</div></details>
+</section>
+<section id="lines">
+<h2>Three lines, one pump</h2>
+<p>Pump for the line that needs the most, fully open. Gate the other two down. Get each within 10 psi.</p>
+<div class="thr" style="border-radius:10px;margin:20px 0"><label for="eng">Pump pressure</label><input type="range" id="eng" min="50" max="250" value="150"><output id="engO"></output></div>
+<div class="lines" id="ml"></div>
+<p id="mlMsg" class="msg" role="status" style="margin-top:20px"></p>
+<div class="row"><button id="solve">Show me the setup</button><button class="alt" id="mix">New targets</button><label class="chk"><input type="checkbox" id="rpm">RPM mode</label></div>
+<p class="note">Simplified. On a real pump the gauges move together, so make changes slowly.</p>
+</section>
+<section id="governor">
+<h2>Pressure mode or RPM mode?</h2>
+<p>You are flowing one line at 150 psi from the tank. Pick what happens next.</p>
+<div class="row" id="ev"></div>
+<table><thead><tr><th>Mode</th><th>Intake</th><th>RPM</th><th>Discharge</th></tr></thead><tbody id="gov"></tbody></table>
+<p id="govMsg" class="msg" style="margin-top:20px"></p>
+<p class="note">Example numbers. Governors differ by maker.</p>
+</section>
+<section id="tanker">
+<h2>Tanker shuttle</h2>
+<div class="row" id="units"></div>
+<div class="grid">
+<label>One-way distance, miles<input type="number" id="tm" value="2" min="0" step="0.1"></label>
+<label>Flow needed, gpm<input type="number" id="tq" value="500" min="1" step="50"></label>
+</div>
+<div id="tout"></div>
+<details style="margin-top:20px"><summary>Change fill, dump or mutual aid</summary><div class="grid">
+<label>Fill rate, gpm<input type="number" id="tf" value="1000" min="50" step="50"></label>
+<label>Dump time, minutes<input type="number" id="td" value="2" min="0" step="0.5"></label>
+<label>Hookup time, minutes<input type="number" id="th" value="2" min="0" step="0.5"></label>
+<label>Mutual aid tankers<input type="number" id="xn" value="0" min="0" max="20"></label>
+<label>Mutual aid tank, gallons<input type="number" id="xg" value="2000" min="100" step="100"></label>
+</div></details>
+<h3>How long will the tank last?</h3>
+<div class="row" id="rigs"></div>
+<div class="grid"><label>Water on board, gallons<input type="number" id="bw" value="1000" min="1" step="50"></label><label>Flow, gpm<input type="number" id="bq" value="160" min="1" step="5"></label></div>
+<div class="read" id="bout"></div>
+</section>
+<section id="lessons"><h2>Lessons</h2><p>Tap a topic to open it.</p><div id="less"></div></section>
+<section id="practice">
+<h2>Practice</h2>
+<label style="max-width:420px;margin-top:16px">Topic<select id="topic"></select></label>
+<p id="q"></p>
+<form id="pf"><label>Your answer <span id="unit"></span><input type="number" step="any" id="ans" autocomplete="off"></label><button>Check</button></form>
+<p id="fb" role="status"></p>
+<ol id="steps"></ol>
+<div class="row"><button id="next">Next problem</button><button class="alt" id="hint">Hint</button><button class="alt" id="show">Show the steps</button></div>
+<h3>Your score</h3><p id="tot"></p><div id="score"></div>
+<div class="row"><button class="alt" id="reset">Reset score</button><span class="note">First try counts. Saved in this browser only.</span></div>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<h3 style="margin-top:24px">First line in service</h3><ol><li>Pump engaged: check the panel light and discharge pressure.</li><li>Water in: open tank-to-pump.</li><li>Water out: open the discharge and throttle to pressure.</li><li>Call out tank level at half and at a quarter.</li><li>Open the hydrant intake slowly. In RPM mode, throttle down as pressure climbs.</li><li>Refill the booster tank. It is the crew's way out if supply fails.</li><li>Second line flowing: set the relief valve, or confirm pressure mode.</li><li>Deck gun: build pressure first, then open slowly.</li></ol>
+<h3>Friction loss, psi per 100 feet</h3><p class="note">Flow in gpm across the top. C is the friction coefficient.</p>
+<div class="scroll"><table id="ft"></table></div>
+<h3>Smooth bore flow</h3><table id="tt"></table>
+<h3>Sources</h3>
+<p><a href="https://www.youtube.com/watch?v=uA6C17rOs3M">Fort Worth Fire Department, Driver Operator Hydraulics</a><br><a href="https://www.youtube.com/watch?v=aWjliEz-OpM">Illinois Fire Service Institute, Pump Operations</a><br><a href="https://www.youtube.com/watch?v=HHexlNORxkQ">Clear Lake MN Fire, Pressure vs RPM Mode</a><br><a href="https://www.uvu.edu/ufra/docs/training/courses/ado-pumper/handouts/fire_hose_coef/friction_loss_and_nozzle_flow.pdf">Utah Valley University pumper handout</a></p>
+</section>
+</main>
+<footer>Common training values. Your department's pump chart and SOPs come first.<p class="install">Install on iPhone: Share, then Add to Home Screen. On Android: browser menu, then Install app or Add to Home screen.</p></footer>
+<script>
+// Pure pump math, no page access
+const M={
+ fl:(c,q,l)=>c*(q/100)**2*l/100,
+ sb:(d,np)=>29.7*d*d*Math.sqrt(np),
+ nrS:(d,np)=>1.57*d*d*np,
+ nrF:(q,np)=>.0505*q*Math.sqrt(np),
+ app:(a,q)=>a==='master'?25:a==='wye'&&q>=350?10:0,
+ pdp(o){const q=o.d?M.sb(o.d,o.np):o.q,fl=M.fl(o.c,q,o.l),al=M.app(o.a,q),el=.5*o.e;return{q,fl,al,el,np:o.np,pdp:o.np+fl+al+el}},
+ at(o,p){const r=M.pdp(o),np=Math.max(0,(p-r.al-r.el)*r.np/(r.np+r.fl)),q=r.q*Math.sqrt(np/r.np);return{np,q,nr:o.d?M.nrS(o.d,np):M.nrF(q,np)}},
+ more:(s,r)=>{const p=(s-r)/s*100;return p<=10?3:p<=15?2:p<=25?1:0},
+ trip:m=>m>0?2*(.65+1.7*m):0,
+ shuttle(o){const use=o.g*.9,fill=use/o.f,trav=M.trip(o.m),cyc=trav+fill+o.d+o.h,each=use/cyc,cap=Math.min(o.f,o.d>0?use/o.d:1e9);return{use,fill,trav,cyc,each,cap,total:Math.min(cap,each*o.n),need:o.q>cap?null:Math.ceil(o.q/each-1e-9)}},
+ fleet(o){const rows=o.u.map(g=>({g,...M.shuttle({...o,g,n:1})})),use=rows.reduce((s,r)=>s+r.use,0),sum=rows.reduce((s,r)=>s+r.each,0),cap=Math.min(o.f,o.d>0?use/(rows.length*o.d):1e9);return{rows,sum,cap,total:Math.min(sum,cap)}}
+};
+// Department units: name, tank gallons
+const TANKERS=[['Tanker 1',3000],['Tanker 2',2000],['Tanker 3',3000]],PUMPERS=[['E1',1000],['R1',1000]];
+const HOSES=[['1 in booster',150,1],['1½ in',24,1.5],['1¾ in',15.5,1.75],['2 in',8,2],['2½ in',2,2.5],['3 in (2½ couplings)',.8,3],['4 in LDH',.2,4],['5 in LDH',.08,5],['None (deck gun)',0,0]];
+const TIPS=[['¾',.75],['⅞',.875],['15/16',.9375],['1',1],['1⅛',1.125],['1¼',1.25],['1⅜',1.375],['1½',1.5],['1¾',1.75],['2',2]];
+const NOZ=[['Fog, 100 psi',0,100],['Fog, 75 psi',0,75],['Low-pressure fog, 50 psi',0,50],...TIPS.slice(0,6).map(t=>[t[0]+' in smooth bore, 50 psi',t[1],50]),...TIPS.slice(5).map(t=>[t[0]+' in master tip, 80 psi',t[1],80])];
+const R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)],r0=Math.round,r1=x=>Math.round(x*10)/10,n0=x=>r0(x).toLocaleString('en-US');
+// Practice generators: q question, a answer, u unit, t tolerance
+const G={
+ fl:['Friction loss',()=>{const h=pick(HOSES.slice(2,8)),q=pick(h[2]<2.1?[125,150,175,200]:h[2]<3.1?[200,250,300,400]:[500,750,1000,1250]),l=pick([100,150,200,300,400,600]),a=M.fl(h[1],q,l);return{q:`Find the friction loss in ${l} ft of ${h[0]} hose flowing ${q} gpm. (C = ${h[1]})`,a,u:'psi',h:'Divide gpm by 100 and square it. Divide length by 100. Multiply both by C.',s:[`Q = ${q} ÷ 100 = ${q/100}, squared = ${+((q/100)**2).toFixed(3)}`,`L = ${l} ÷ 100 = ${l/100}`,`FL = ${h[1]} × ${+((q/100)**2).toFixed(3)} × ${l/100} = ${r1(a)} psi`]}}],
+ finger:['Finger method, 2½ in',()=>{const n=1+R(5),l=pick([100,200,300]),a=2*n*n*l/100;return{q:`Use the finger method: ${n*100} gpm through ${l} ft of 2½ in hose. What is the friction loss?`,a,u:'psi',h:'Fingers count 1 to 5 for hundreds of gpm. Under them put 2, 4, 6, 8, 10. Multiply the pair.',s:[`${n*100} gpm is finger ${n}, and its base number is ${2*n}`,`${n} × ${2*n} = ${2*n*n} psi per 100 ft`,`${2*n*n} × ${l/100} = ${a} psi`]}}],
+ sb:['Smooth bore flow',()=>{const m=R(2),t=pick(m?TIPS.slice(5):TIPS.slice(1,6)),p=m?80:50,a=M.sb(t[1],p);return{q:`What does a ${t[0]} in smooth bore tip flow at ${p} psi nozzle pressure?`,a,u:'gpm',h:'29.7 × diameter squared × square root of nozzle pressure.',s:[`D² = ${t[1]}² = ${+(t[1]**2).toFixed(3)}`,`√${p} = ${Math.sqrt(p).toFixed(2)}`,`29.7 × ${+(t[1]**2).toFixed(3)} × ${Math.sqrt(p).toFixed(2)} = ${r0(a)} gpm`]}}],
+ pdp:['Pump discharge pressure',()=>{const big=R(3)==0,h=HOSES[big?4:2],q=big?pick([200,250,300]):pick([125,150,175]),l=pick([150,200,250,300]),np=pick([50,75,100]),e=pick([0,0,10,20,30,-10]),r=M.pdp({d:0,np,q,c:h[1],l,a:'none',e});return{q:`${l} ft of ${h[0]} with a fog nozzle flowing ${q} gpm at ${np} psi. The nozzle is ${e?Math.abs(e)+' ft '+(e>0?'above':'below'):'level with'} the pump. What pressure do you pump? (C = ${h[1]}, 0.5 psi per foot)`,a:r.pdp,u:'psi',h:'PDP = nozzle pressure + friction loss + appliance ± elevation.',s:[`FL = ${h[1]} × ${q/100}² × ${l/100} = ${r1(r.fl)} psi`,`Elevation = ${e} × 0.5 = ${r.el} psi`,`PDP = ${np} + ${r1(r.fl)} ${r.el<0?'−':'+'} ${Math.abs(r.el)} = ${r0(r.pdp)} psi`]}}],
+ wye:['Wyed lines',()=>{const q=pick([125,150,200]),l=pick([100,150,200]),s=pick([200,300,400]),f1=M.fl(15.5,q,l),f2=M.fl(.8,2*q,s),al=2*q>=350?10:0,a=100+f1+f2+al;return{q:`${s} ft of 3 in feeds a wye. Two matching 1¾ in lines leave it, each ${l} ft with a fog nozzle flowing ${q} gpm at 100 psi. Level ground. What is the PDP? (C = 0.8 and 15.5)`,a,u:'psi',h:'Count one attack line only, but send the total flow through the 3 in. Add 10 psi for the wye at 350 gpm or more.',s:[`One attack line: 15.5 × ${q/100}² × ${l/100} = ${r1(f1)} psi`,`3 in at ${2*q} gpm: 0.8 × ${2*q/100}² × ${s/100} = ${r1(f2)} psi`,`Wye loss at ${2*q} gpm = ${al} psi`,`PDP = 100 + ${r1(f1)} + ${r1(f2)} + ${al} = ${r0(a)} psi`]}}],
+ nr:['Nozzle reaction',()=>{if(R(2)){const t=pick(TIPS.slice(1,6)),a=M.nrS(t[1],50);return{q:`Find the nozzle reaction of a ${t[0]} in smooth bore at 50 psi.`,a,u:'lb',h:'1.57 × D² × NP',s:[`1.57 × ${+(t[1]**2).toFixed(3)} × 50 = ${r0(a)} lb`]}}const q=pick([125,150,175,200]),p=pick([50,75,100]),a=M.nrF(q,p);return{q:`Find the nozzle reaction of a fog nozzle flowing ${q} gpm at ${p} psi.`,a,u:'lb',h:'0.0505 × gpm × √NP',s:[`√${p} = ${Math.sqrt(p).toFixed(2)}`,`0.0505 × ${q} × ${Math.sqrt(p).toFixed(2)} = ${r0(a)} lb`]}}],
+ hyd:['Hydrant water left',()=>{const s=pick([50,60,70,80,90,100]),b=pick([[4,10],[11,15],[16,25]]);let r;do r=s-r0(s*(b[0]+Math.random()*(b[1]-b[0]))/100);while((s-r)/s*100<b[0]||(s-r)/s*100>b[1]);const q=pick([250,500,750]),k=M.more(s,r),a=k*q;return{q:`Static pressure was ${s} psi. Flowing ${q} gpm, residual is ${r} psi. By the percentage method, how much more can this hydrant give?`,a,u:'gpm',h:'Percent drop: 0–10% gives 3 times more, 11–15% gives 2, 16–25% gives 1.',s:[`Drop = ${s} − ${r} = ${s-r} psi`,`${s-r} ÷ ${s} = ${r1((s-r)/s*100)}%`,`That band allows ${k} × ${q} = ${a} gpm more`]}}],
+ cap:['Pump capacity',()=>{const c=pick([1000,1250,1500,2000]),p=pick([[200,.7],[250,.5]]),a=c*p[1];return{q:`A pump is rated ${c} gpm. What should it deliver at ${p[0]} psi net pump pressure?`,a,u:'gpm',h:'100% at 150 psi, 70% at 200, 50% at 250.',s:[`${p[0]} psi means ${p[1]*100}% of rating`,`${c} × ${p[1]} = ${a} gpm`]}}],
+ draft:['Drafting lift',()=>{const l=pick([5,8,10,12,15,18,20]),a=l/1.13;return{q:`You are drafting with ${l} ft of lift. Ignoring hose friction, what should the vacuum gauge read?`,a,u:'inHg',h:'Each inch of mercury lifts water about 1.13 ft.',s:[`${l} ÷ 1.13 = ${r1(a)} inHg`],t:.4}}],
+ relay:['Relay distance',()=>{const h=HOSES[pick([6,7])],q=pick([500,750,1000,1250]),f=M.fl(h[1],q,100),a=165/f*100;return{q:`A relay pumps 185 psi into ${h[0]} at ${q} gpm. Leaving 20 psi at the next engine, how far apart can they be on level ground? (C = ${h[1]})`,a,u:'ft',h:'Pressure you can spend ÷ friction loss per 100 ft × 100.',s:[`Pressure to spend = 185 − 20 = 165 psi`,`FL per 100 ft = ${h[1]} × ${q/100}² = ${+f.toFixed(2)} psi`,`165 ÷ ${+f.toFixed(2)} × 100 = ${n0(a)} ft`]}}],
+ time:['Tank time',()=>{const g=pick([1000,1000,2000,3000]),q=pick([125,150,200,250]),a=g/q;return{q:`${g} gallons on board, flowing ${q} gpm, no supply. How many minutes of water?`,a,u:'min',h:'Gallons ÷ gpm.',s:[`${g} ÷ ${q} = ${r1(a)} minutes`],t:.15}}],
+ shut:['Tanker flow',()=>{const o={g:pick([2000,3000]),m:pick([1,2,3,4]),f:1000,d:pick([1.5,2,3]),h:2,n:1,q:1},r=M.shuttle(o);return{q:`A ${o.g} gal tanker hauls ${o.m} mile${o.m>1?'s':''} each way. Fill rate 1,000 gpm, dump ${o.d} min, hookup 2 min. What continuous flow can it support? (Use 90% of the tank and T = 0.65 + 1.7D each way.)`,a:r.each,u:'gpm',h:'Usable gallons ÷ total cycle time.',s:[`Usable = ${o.g} × 0.9 = ${r0(r.use)} gal`,`Travel = 2 × (0.65 + 1.7 × ${o.m}) = ${r1(r.trav)} min`,`Cycle = ${r1(r.trav)} + ${+r.fill.toFixed(2)} fill + ${o.d} dump + 2 hookup = ${r1(r.cyc)} min`,`${r0(r.use)} ÷ ${r1(r.cyc)} = ${r0(r.each)} gpm`]}}],
+ pool:['Portable tank size',()=>{const l=pick([10,12,14]),w=pick([10,12]),d=pick([2,2.5]),a=l*w*d*7.5;return{q:`A portable tank is ${l} ft × ${w} ft and holds water ${d} ft deep. How many gallons?`,a,u:'gal',h:'Length × width × depth × 7.5 gallons per cubic foot.',s:[`${l} × ${w} × ${d} = ${l*w*d} cubic ft`,`${l*w*d} × 7.5 = ${n0(a)} gal`]}}],
+ wt:['Water weight',()=>{const g=pick([1000,2000,3000,5000,8000]),a=g*8.33;return{q:`How much does ${n0(g)} gallons of water weigh?`,a,u:'lb',h:'Water weighs 8.33 lb per gallon.',s:[`${g} × 8.33 = ${n0(a)} lb`]}}],
+ flow:['Fire flow needed',()=>{const l=pick([30,40,50,60]),w=pick([20,30,40]),i=pick([.25,.5,1]),x=pick([0,1,2]),b=l*w/3*i,a=b*(1+.25*x);return{q:`A ${l} × ${w} ft single-story house is ${i*100}% involved with ${x||'no'} exposure${x==1?'':'s'}. What fire flow does the NFA formula call for?`,a,u:'gpm',h:'Length × width ÷ 3 × involvement, plus 25% for each exposure.',s:[`${l} × ${w} ÷ 3 = ${r0(l*w/3)} gpm`,`× ${i*100}% = ${r0(b)} gpm`,`Exposures add ${25*x}%: ${r0(a)} gpm`]}}]
+};
+const LESS=[
+['pdp','Pump discharge pressure','PDP = NP + FL + AL ± EL','The pressure at the panel has to cover the nozzle, the hose, any appliance and the climb.','100 nozzle + 70 friction + 10 for a 20 ft climb = 180 psi.'],
+['fl','Friction loss','FL = C × Q² × L','Q is gpm ÷ 100 and L is feet ÷ 100. Flow is squared, so doubling it makes four times the loss.','150 gpm in 200 ft of 1¾: 15.5 × 1.5² × 2 = 70 psi.'],
+['finger','Finger method','Hundreds of gpm × 2, 4, 6, 8, 10','A fast way to get 2½ in hose loss per 100 ft. Each finger is 100 gpm, paired with the even number under it.','300 gpm: 3 × 6 = 18 psi per 100 ft.'],
+['sb','Smooth bore flow','GPM = 29.7 × D² × √NP','Use 50 psi for handlines and 80 psi for master streams.','1⅛ tip at 50 psi: 29.7 × 1.266 × 7.07 = 266 gpm.'],
+['wye','Wyed lines and appliances','One attack line + total flow in the supply','Matching lines run side by side, so count one. Add 10 psi for a wye or siamese at 350 gpm or more, and 25 psi for a master stream device.','Two 150 gpm lines: use 300 gpm for the hose feeding the wye.'],
+['nr','Nozzle reaction','Smooth: 1.57 × D² × NP · Fog: 0.0505 × Q × √NP','This is the push on the crew. Over-pumping raises it fast.','150 gpm fog: 76 lb at 100 psi, 54 lb at 50 psi.'],
+['cap','Pump capacity','100% at 150 · 70% at 200 · 50% at 250','A pump trades volume for pressure. The rating is net pressure at draft, so strong hydrant pressure can let it deliver more.','A 1,500 gpm pump gives 1,050 gpm at 200 psi.'],
+['hyd','Hydrant water left','0–10% drop: 3× · 11–15%: 2× · 16–25%: 1×','Record static before you flow, then residual and gpm. Past 25%, expect less than you already have. Charts vary, so use yours. Keep about 20 psi residual.','80 static, 72 residual at 500 gpm: 10% drop, about 1,500 gpm more.'],
+['draft','Drafting','1 inHg lifts about 1.13 ft','Air pressure pushes the water up. The sea-level limit is about 33.9 ft, and about 25 ft is a practical limit. Prime in RPM mode.','10 ft of lift reads about 8.8 inHg, plus suction hose friction.'],
+['relay','Relay pumping','Distance = (PDP − 20) ÷ FL per 100 ft × 100','Leave the next engine 20 psi residual. Stay under your hose test and operating pressure.','1,000 gpm in 4 in: 165 ÷ 20 × 100 = 825 ft.'],
+['shut','Tanker shuttle flow','GPM = 90% of tank ÷ cycle minutes','Cycle is travel both ways, fill, dump and hookup. Travel is about 0.65 + 1.7 × miles each way. Shortening the fill and dump often beats driving faster.','2,700 usable gal in a 15 minute cycle supports 180 gpm.'],
+['pool','Portable tanks','Gallons = L × W × depth × 7.5','Pick a tank bigger than your largest tanker, so a full load can dump without waiting.','12 × 12 × 2.5 ft holds 2,700 gal, enough for Tanker 2 but not a full load from Tanker 1 or 3.'],
+['wt','Water weight','Pounds = gallons × 8.33','Weight drives stopping distance, and a partly full tank sloshes. Know your loaded weight and bridge limits.','Water alone: Tanker 1 or 3 carries about 25,000 lb, Tanker 2 about 16,700 lb.'],
+['time','Tank time','Minutes = gallons ÷ gpm','Know this before the line goes in. Tell command at half and at a quarter.','E1 or R1, 1,000 gal at 150 gpm, lasts about 6:40.'],
+['flow','Fire flow needed','L × W ÷ 3 × involvement','A quick National Fire Academy estimate of total gpm. Add 25% for each exposure. Compare it with what your water supply can deliver.','40 × 30 ft, half involved: 200 gpm.']];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),v=i=>+$(i).value||0;
+const PRE=[['E1 preconnect',2,200,4,150,0,'none'],['R1 preconnect',2,200,4,150,0,'none'],['1¾ fog, 200 ft',2,200,0,150,0,'none'],['Third floor, low-pressure fog',2,250,2,150,20,'none'],['2½ big water',4,250,7,250,0,'none'],['Ground monitor, 3 in',5,300,9,400,0,'master'],['Deck gun',8,0,10,500,10,'master']];
+$('hose').innerHTML=HOSES.map((h,i)=>`<option value="${i}">${h[0]}</option>`).join('');
+$('noz').innerHTML=NOZ.map((h,i)=>`<option value="${i}">${h[0]}</option>`).join('');
+$('topic').innerHTML='<option value="all">Mix of everything</option>'+Object.entries(G).map(([k,g])=>`<option value="${k}">${g[0]}</option>`).join('');
+$('pre').innerHTML=PRE.slice(0,2).map((p,i)=>`<button class="alt" data-p="${i}">${p[0]}</button>`).join('')+'<select id="more" aria-label="Other setups"><option value="">Other setups</option>'+PRE.slice(2).map((p,i)=>`<option value="${i+2}">${p[0]}</option>`).join('')+'</select>';
+$('less').innerHTML=[['Pumping a line',0,7],['Water supply',7,10],['Tankers and planning',10,15]].map((g,n)=>`<h3>${g[0]}</h3><div style="margin-top:10px">${LESS.slice(g[1],g[2]).map((l,i)=>`<details name="lesson"${n+i?'':' open'}><summary>${l[1]}</summary><div><div class="f">${l[2]}</div><p>${l[3]}</p><p class="ex">${l[4]}</p><button class="alt" data-d="${l[0]}">Practice this</button></div></details>`).join('')}</div>`).join('');
+$('hose').value=2;
+$('units').innerHTML=TANKERS.map((u,i)=>`<label class="chk"><input type="checkbox" id="u${i}" checked>${u[0]}, ${n0(u[1])} gal</label>`).join('');
+$('rigs').innerHTML=[...PUMPERS,...TANKERS].map(u=>`<button class="alt" data-b="${u[1]}">${u[0]}, ${n0(u[1])} gal</button>`).join('');
+const FIELDS=['hose','coef','len','noz','fog','elev','app','thr','hide','eng','rpm','u0','u1','u2','xn','xg','tm','tf','td','th','tq','bw','bq','topic','ans'];
+let S={pre:0,checked:false,t:[180,130,90],g:[100,60,40],off:[0,0,0],ev:0,score:{},prob:null};
+const line=()=>{const n=NOZ[v('noz')];return{c:Math.max(0,v('coef')),l:Math.max(0,v('len')),d:n[1],np:n[2],q:Math.max(1,v('fog')),e:Math.max(-20,Math.min(60,v('elev'))),a:$('app').value}};
+const pt=(a,r)=>[150+r*Math.sin(a*Math.PI/180),150-r*Math.cos(a*Math.PI/180)].map(r1);
+const ang=p=>-135+Math.min(300,Math.max(0,p))*.9;
+const arc=(a,b,r)=>`M${pt(ang(a),r)}A${r} ${r} 0 ${ang(b)-ang(a)>180?1:0} 1 ${pt(ang(b),r)}`;
+function gauge(p,tg,show){let s='<circle cx="150" cy="150" r="146" fill="#8d9195"/><circle cx="150" cy="150" r="138" fill="#d8dadc"/><circle cx="150" cy="150" r="128" fill="#fff"/>';
+ if(show&&tg<=300)s+=`<path d="${arc(Math.max(0,tg-10),Math.min(300,tg+10),112)}" stroke="#d9f21c" stroke-width="24" fill="none"/>`;
+ for(let i=0;i<=300;i+=10){const a=ang(i),m=i%50==0;s+=`<path d="M${pt(a,124)}L${pt(a,m?104:113)}" stroke="#1d1e20" stroke-width="${m?4:2}"/>`;if(m){const q=pt(a,84);s+=`<text x="${q[0]}" y="${q[1]+7}" text-anchor="middle" font-size="20" font-weight="700">${i}</text>`}}
+ s+=`<text x="150" y="236" text-anchor="middle" font-size="16" font-weight="600">psi discharge</text><g transform="rotate(${ang(p)} 150 150)"><path d="M145 170L148 38h4L155 170Z" fill="#ae1420"/></g><circle cx="150" cy="150" r="12" fill="#1d1e20"/>`;$('gauge').innerHTML=s}
+function scene(o,r,a){const y=270-o.e*2.4,k=Math.min(1.3,a.np/r.np),fogN=!o.d,nx=512,ny=y-30,ex=nx+35+k*125,ey=k>.7?y-48:y-4;
+ const w=o.c?({1:4,1.5:5,1.75:6,2:7,2.5:9,3:11,4:14,5:17}[HOSES[v('hose')][2]]||6):0,deck=v('hose')==8;
+ const sx=deck?150:nx,sy=deck?132:ny,tx=deck?150+60+k*400:ex,ty=k>.7?y-48:y-4;
+ $('scene').innerHTML=`<rect width="800" height="350" fill="#cfdde4"/><path d="M0 230L90 200 210 225 330 190 470 226 620 180 800 215V350H0Z" fill="#b3c4c9"/>
+ <path d="M0 270H330L450 ${y}H800V350H0Z" fill="#6b6f70"/><path d="M0 270H330L450 ${y}H800" fill="none" stroke="#4d5152" stroke-width="5"/>
+ <g><path d="M640 ${y}V${y-84}L715 ${y-126} 790 ${y-84}V${y}Z" fill="#efe7d8"/><path d="M628 ${y-80}L715 ${y-130} 800 ${y-82}" stroke="#4a3b36" stroke-width="10" fill="none"/><rect x="655" y="${y-66}" width="42" height="42" fill="#3a1d14"/><rect x="728" y="${y-66}" width="36" height="66" fill="#74483a"/>
+ <path d="M656 ${y-26}q-6 -26 12 -${r0(48-22*Math.min(1,k))}q0 14 12 20q6 -8 4 -18q16 18 12 38Z" fill="#ff7a1a"/><path d="M667 ${y-25}q-1 -12 9 -18q9 8 8 18Z" fill="#ffd23c"/></g>
+ <g><rect x="28" y="170" width="190" height="82" rx="4" fill="#ae1420"/><path d="M218 252V160h50l28 42v50Z" fill="#c61b28"/><path d="M228 170h36l20 32h-56Z" fill="#243640"/><rect x="28" y="216" width="268" height="9" fill="#d9f21c"/><rect x="166" y="172" width="44" height="74" fill="#c5c9cc"/><circle cx="178" cy="186" r="7" fill="#fff" stroke="#333"/><circle cx="198" cy="186" r="7" fill="#fff" stroke="#333"/><circle cx="188" cy="206" r="6" fill="#333"/><rect x="40" y="182" width="50" height="28" fill="#8c0e18"/><rect x="98" y="182" width="50" height="28" fill="#8c0e18"/><rect x="232" y="151" width="28" height="9" rx="3" fill="#2f6fd0"/><path d="M36 163H156" stroke="#e8eaeb" stroke-width="6"/><circle cx="80" cy="252" r="22" fill="#1d1e20"/><circle cx="80" cy="252" r="10" fill="#c5c9cc"/><circle cx="256" cy="252" r="22" fill="#1d1e20"/><circle cx="256" cy="252" r="10" fill="#c5c9cc"/>${deck?'<path d="M128 163V146l26 -14" stroke="#1d1e20" stroke-width="9" fill="none"/>':''}</g>
+ ${deck?'':`<path d="M200 238C225 292 290 268 330 268L450 ${y-3}H478Q498 ${y-4} ${nx} ${ny}" fill="none" stroke="#f0c93a" stroke-width="${Math.max(5,w)}" stroke-linecap="round"/><g fill="#26282b"><rect x="478" y="${y-26}" width="8" height="26"/><rect x="490" y="${y-26}" width="8" height="26"/><rect x="476" y="${y-52}" width="24" height="30" rx="6"/><path d="M484 ${y-42}L512 ${y-32}" stroke="#26282b" stroke-width="8"/><circle cx="488" cy="${y-60}" r="8" fill="#e0b08c"/><path d="M475 ${y-61}q13 -18 27 0Z" fill="#ae1420"/></g>`}
+ ${a.np>1?`<path d="M${sx} ${sy}Q${(sx+tx)/2} ${Math.min(sy,ty)-(deck?70:26)*Math.min(1,k)} ${tx} ${ty}" fill="none" stroke="#3b9fe0" stroke-opacity=".8" stroke-width="${fogN?16:7}" stroke-linecap="round"/>`:''}
+ <g font-size="19" font-weight="700" fill="#1d1e20"><text x="30" y="338" fill="#fff">${deck?'Piped deck gun':r0(o.l)+' ft of '+HOSES[v('hose')][0]}</text><text x="780" y="338" text-anchor="end" fill="#fff">Nozzle ${o.e?Math.abs(o.e)+' ft '+(o.e>0?'up':'down'):'level with pump'}</text></g>`}
+function panel(){const o=line(),r=M.pdp(o),p=v('thr'),a=M.at(o,p),show=!$('hide').checked||S.checked,d=p-r.pdp;
+ $('fog').disabled=!!o.d;$('thrO').textContent=p+' psi';gauge(p,r.pdp,show);scene(o,r,a);
+ const verdict=!show?'Set it, then check':r.pdp>300?'Needs '+r0(r.pdp)+' psi: too much for this line':Math.abs(d)<=10?'On target':d<0?'Under by '+r0(-d)+' psi':'Over by '+r0(d)+' psi';
+ $('read').innerHTML=[['At the panel',verdict],['Nozzle pressure',r0(a.np)+' psi'],['Flow',r0(a.q)+' gpm'],['Nozzle reaction',r0(a.nr)+' lb']].map((x,i)=>i&&!show?`<div><span>${x[0]}</span><div class="big">?</div></div>`:`<div><span>${x[0]}</span><div class="big">${x[1]}</div></div>`).join('');
+ const T=[['Nozzle pressure',r.np,o.d?`Flows 29.7 × ${o.d}² × √${o.np} = ${r0(r.q)} gpm`:`Fog nozzle rated ${o.q} gpm at ${o.np} psi`,'#ae1420'],['Friction loss',r.fl,`${o.c} × ${+(r.q/100).toFixed(2)}² × ${o.l/100}`,'#3d4348'],['Appliance',r.al,o.a=='wye'?(r.al?'10 psi at 350 gpm or more':'Under 350 gpm, no loss counted'):o.a=='master'?'25 psi for a master stream device':'None in this line','#76500a'],['Elevation',r.el,`${o.e} ft × 0.5 psi per foot`,'#1c5f8f']];
+
+ $('work').innerHTML=show?`<table id="sum"><tbody>${T.map(t=>`<tr${t[1]?'':' class="zero"'}><td>${t[0]}</td><td>${t[1]||t[0]=='Appliance'&&o.a!='none'?t[2]:''}</td><td>${t[1]<0?'−':''}${r0(Math.abs(t[1]))} psi</td></tr>`).join('')}<tr><td>Pump pressure</td><td></td><td>${r0(r.pdp)} psi</td></tr></tbody></table>`:'<p>Nozzle + friction + appliance ± elevation. Set the throttle, then check.</p>';
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===S.pre));$('more').value=S.pre>1?S.pre:''}
+$('ml').innerHTML=[0,1,2].map(i=>`<div><label for="g${i}">Line ${i+1}, target <span id="t${i}"></span> psi</label><div class="big" id="p${i}"></div><div id="m${i}"></div><input type="range" id="g${i}" min="0" max="100" aria-label="Line ${i+1} valve"><label class="chk"><input type="checkbox" id="o${i}">Nozzle shut</label></div>`).join('');
+function lines(){const set=v('eng'),n=S.off.filter(Boolean).length,rpm=$('rpm').checked,pump=set+(rpm?n*20:0);$('engO').textContent=pump+' psi';let ok=0,hi=Math.max(...S.t);
+ S.t.forEach((t,i)=>{const p=r0(pump*S.g[i]/100),g=Math.abs(p-t)<=10;ok+=g;$('t'+i).textContent=t;$('p'+i).textContent=p+' psi';$('p'+i).className='big'+(g?' good':'');$('m'+i).textContent=(g?'In range':p<t?'Too low':'Too high')+' · valve '+S.g[i]+'% open';$('g'+i).value=S.g[i];$('o'+i).checked=!!S.off[i]});
+ $('mlMsg').textContent=n&&rpm?`Pump climbed ${n*20} psi because the throttle stayed put. The other crews feel that.`:n?'The governor eased the engine down, so the other lines hold.':ok==3&&set>hi+10?'All in range, but the pump is working harder than it needs to.':ok==3?'All three lines are in range.':`${ok} of 3 lines in range.`}
+const EV=[['Open a 50 psi hydrant',[50,2000,200],[50,1630,150],'RPM mode passes the hydrant pressure straight to the nozzle, so throttle down as you open. Pressure mode drops the engine speed for you.'],
+['Open a second line',[0,2000,110],[0,2300,150],'In RPM mode both crews share a falling pressure. Pressure mode speeds up to hold it. Use pressure mode with multiple lines.'],
+['Shut one nozzle',[0,2000,180],[0,1800,150],'In RPM mode pressure spikes on whatever is still flowing. Pressure mode or a set relief valve protects the other crew.'],
+['Prime for a draft',['vacuum',2000,'drops, then recovers'],['vacuum','runs away','drops'],'Air in the pump kills the pressure. In pressure mode the governor chases it and engine speed soars. Change water supply in RPM mode.']];
+$('ev').innerHTML=EV.map((e,i)=>`<button class="alt" data-e="${i}">${e[0]}</button>`).join('');
+function gov(){const e=EV[S.ev],u=(x,s)=>typeof x=='number'?n0(x)+s:x,row=(n,a)=>`<tr><td>${n}</td><td>${u(a[0],' psi')}</td><td>${u(a[1],'')}</td><td>${u(a[2],' psi')}</td></tr>`;
+ $('gov').innerHTML=row('Before',[0,2000,150])+row('RPM mode',e[1])+row('Pressure mode',e[2]);$('govMsg').textContent=e[3];document.querySelectorAll('[data-e]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===S.ev))}
+function tank(){const xn=Math.max(0,Math.min(20,r0(v('xn')))),xg=v('xg'),U=[...TANKERS.filter((u,i)=>$('u'+i).checked),...Array.from({length:xn},(_,i)=>['Mutual aid '+(i+1),xg])],o={m:v('tm'),f:v('tf'),d:v('td'),h:v('th'),q:v('tq'),u:U.map(u=>u[1])};
+ if(!U.length)$('tout').innerHTML='<p class="msg">Pick at least one tanker.</p>';
+ else if((xn&&xg<=0)||o.f<=0||o.m<0||o.d<0||o.h<0||o.q<=0)$('tout').innerHTML='<p class="msg">Enter values above zero.</p>';
+ else{const r=M.fleet(o);
+ let add=0,w=r;while(w.total<o.q&&add<20){add++;w=M.fleet({...o,u:[...o.u,...Array(add).fill(3000)]})}
+ const msg=r.total>=o.q?'That meets the flow you need.':`Short by ${n0(Math.max(1,o.q-r.total))} gpm. `+(w.total>=o.q?`Add ${add} more 3,000 gal tanker${add>1?'s':''} or trim the cycle.`:'Add another fill or dump site. More tankers alone will not fix it.');
+ $('tout').innerHTML=`<div class="read"><div><span>Together they support</span><div class="big">${n0(r.total)} gpm</div></div></div><p class="msg">${msg}${r.sum>r.cap?' Tankers will queue at the fill or dump site.':''}</p><table><thead><tr><th>Truck</th><th>Cycle</th><th>Flow</th><th>Water weight</th></tr></thead><tbody>${r.rows.map((x,i)=>`<tr><td>${U[i][0]}</td><td>${r1(x.cyc)} min</td><td>${r0(x.each)} gpm</td><td>${n0(x.g*8.33)} lb</td></tr>`).join('')}</tbody></table><p class="note">${r1(M.trip(o.m))} minutes of each cycle is driving. Counts 90% of each tank. Fill, dump and hookup times are guesses until you time your trucks.</p>`}
+ const m=v('bw')/v('bq'),f=x=>{const s=r0(x*60);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ $('bout').innerHTML=v('bw')>0&&v('bq')>0?[['Half a tank at',m/2],['Quarter tank at',m*.75],['Empty at',m]].map(x=>`<div><span>${x[0]}</span><div class="big">${f(x[1])}</div></div>`).join(''):''}
+function newProb(){const t=$('topic').value,k=t=='all'?pick(Object.keys(G)):t;S.prob={k,...G[k][1](),tried:false,open:false,msg:''};$('ans').value='';prob()}
+function prob(){const p=S.prob;$('q').textContent=p.q;$('unit').textContent='('+p.u+')';$('fb').textContent=p.msg;$('steps').innerHTML=p.open?p.s.map(s=>`<li>${s}</li>`).join(''):'';
+ const E=Object.entries(S.score),c=E.reduce((s,e)=>s+e[1][0],0),n=E.reduce((s,e)=>s+e[1][1],0);$('tot').textContent=n?`${c} of ${n} right on the first try`:'Answer a problem to start your score.';
+ $('score').innerHTML=E.filter(e=>G[e[0]]).map(([k,s])=>`<div class="sc"><span>${G[k][0]}</span><div class="bar"><i style="width:${s[0]/s[1]*100}%"></i></div><b>${s[0]}/${s[1]}</b></div>`).join('')}
+const TABS=['panel','lines','governor','tanker','lessons','practice','cheat'];
+function route(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'panel';TABS.forEach(i=>$(i).hidden=i!==t);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+const count=ok=>{const p=S.prob;if(p.tried)return;p.tried=true;const s=S.score[p.k]=S.score[p.k]||[0,0];s[1]++;if(ok)s[0]++};
+const state=()=>({v:2,S,F:Object.fromEntries(FIELDS.map(i=>[i,$(i).type=='checkbox'?$(i).checked:$(i).value]))});
+const save=()=>{try{localStorage.setItem('pumpmath',JSON.stringify(state()))}catch(e){}window.claude?.hot?.snapshot?.(state)};
+const all=()=>{panel();lines();gov();tank();if(S.prob)prob()};
+function preset(i){const p=PRE[i];S.pre=i;S.checked=false;$('hose').value=p[1];$('coef').value=HOSES[p[1]][1];$('len').value=p[2];$('noz').value=p[3];$('fog').value=p[4];$('elev').value=p[5];$('app').value=p[6]}
+document.addEventListener('input',e=>{const i=e.target.id;if(i=='more'&&$(i).value)preset(+$(i).value);if(i=='hose'){$('coef').value=HOSES[v('hose')][1]}
+ if(['hose','coef','len','noz','fog','elev','app'].includes(i)){S.pre=-1;S.checked=false}if(i=='thr'||i=='hide')S.checked=false;
+ if(/^g\d$/.test(i))S.g[i[1]]=v(i);if(/^o\d$/.test(i))S.off[i[1]]=+$(i).checked;
+ if(i=='topic')newProb();else if(i!='ans')all();save()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,i=b.id;
+ if(d.p)preset(+d.p);else if(d.b)$('bw').value=d.b;else if(d.e)S.ev=+d.e;else if(d.d){$('topic').value=d.d;newProb();location.hash='practice';route();$('ans').focus({preventScroll:true})}
+ else if(i=='up'||i=='down'){$('thr').value=v('thr')+(i=='up'?5:-5);S.checked=false}
+ else if(i=='chk')S.checked=true;
+ else if(i=='solve'){const h=Math.max(...S.t);$('eng').value=h;S.g=S.t.map(t=>r0(t/h*100));S.off=[0,0,0]}
+ else if(i=='mix'){S.t=[0,0,0].map(()=>80+5*R(23));S.g=[100,100,100];S.off=[0,0,0];$('eng').value=100}
+ else if(i=='next')newProb();else if(i=='hint'){S.prob.msg=S.prob.h}else if(i=='show'){count(false);S.prob.open=true;S.prob.msg=`Answer: ${r1(S.prob.a).toLocaleString('en-US')} ${S.prob.u}`}
+ else if(i=='reset')S.score={};else return;all();save()});
+$('pf').addEventListener('submit',e=>{e.preventDefault();if($('ans').value==='')return;const p=S.prob,x=v('ans'),ok=Math.abs(x-p.a)<=(p.t||Math.max(1.5,Math.abs(p.a)*.02));count(ok);p.msg=ok?`Correct: ${r1(p.a).toLocaleString('en-US')} ${p.u}`:`Not yet, that is too ${x>p.a?'high':'low'}. Try again or see the steps.`;if(ok)p.open=true;prob();save()});
+$('ft').innerHTML=(q=>`<thead><tr><th>Hose</th><th>C</th>${q.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${HOSES.slice(1,8).map(h=>`<tr><td>${h[0]}</td><td>${h[1]}</td>${q.map(x=>{const f=M.fl(h[1],x,100);return`<td>${f>100?'—':f<10?r1(f):r0(f)}</td>`}).join('')}</tr>`).join('')}</tbody>`)([100,150,200,250,500,1000]);
+$('tt').innerHTML='<thead><tr><th>Tip</th><th>50 psi</th><th>80 psi</th></tr></thead><tbody>'+TIPS.map(t=>`<tr><td>${t[0]} in</td><td>${t[1]<=1.25?r0(M.sb(t[1],50))+' gpm':'—'}</td><td>${t[1]>=1?r0(M.sb(t[1],80))+' gpm':'—'}</td></tr>`).join('')+'</tbody>';
+const boot=d=>{try{if(!d?.S)d=JSON.parse(localStorage.getItem('pumpmath')||'{}')}catch(e){d={}}
+ if(d.S)S={...S,...d.S};if(d.v!==2)preset(0);else if(d.F)for(const i of FIELDS)if(i in d.F)$(i).type=='checkbox'?$(i).checked=d.F[i]:$(i).value=d.F[i];
+ if(S.pre>=0&&PRE[S.pre]){const c=S.checked;preset(S.pre);S.checked=c} // saved presets pick up changed sizes
+ if(!S.prob||!G[S.prob.k]){const a=$('ans').value;newProb();$('ans').value=a}all()};
+const h=window.claude?.hot;h?.ready?h.ready(boot):boot(h?.data);
+}
+</script><script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body></html>
