@@ -1,6 +1,6 @@
 // Offline support. Each version saves its own full copy of the app. A new version waits
 // until the person taps Refresh (or every copy of the app is closed), then takes over.
-const VERSION = '1.1'; // set by build-app.ps1
+const VERSION = '1.2'; // set by build-app.ps1
 const CACHE = 'pump-trainer-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap';
