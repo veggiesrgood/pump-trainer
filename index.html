@@ -70,6 +70,7 @@ th{color:var(--mute);font-size:15px;font-weight:600}th:first-child,td:first-chil
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button,summary,nav a{touch-action:manipulation}
 @media(display-mode:standalone){.install{display:none}}
+#update{position:fixed;z-index:9;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:460px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#f2f2f0;color:#111214;font-weight:600;padding:12px 12px 12px 18px;border-radius:12px;box-shadow:0 6px 30px #000a}
 </style></head><body>
 <header><h1>Pump math trainer</h1>
 <nav><a href="#panel">Pump</a><a href="#lines">Lines</a><a href="#governor">Governor</a><a href="#tanker">Tankers</a><a href="#lessons">Lessons</a><a href="#practice">Practice</a><a href="#cheat">Cheat sheet</a></nav></header>
@@ -155,7 +156,8 @@ button,summary,nav a{touch-action:manipulation}
 <p><a href="https://www.youtube.com/watch?v=uA6C17rOs3M">Fort Worth Fire Department, Driver Operator Hydraulics</a><br><a href="https://www.youtube.com/watch?v=aWjliEz-OpM">Illinois Fire Service Institute, Pump Operations</a><br><a href="https://www.youtube.com/watch?v=HHexlNORxkQ">Clear Lake MN Fire, Pressure vs RPM Mode</a><br><a href="https://www.uvu.edu/ufra/docs/training/courses/ado-pumper/handouts/fire_hose_coef/friction_loss_and_nozzle_flow.pdf">Utah Valley University pumper handout</a></p>
 </section>
 </main>
-<footer>Common training values. Your department's pump chart and SOPs come first.<p class="install">Install on iPhone: Share, then Add to Home Screen. On Android: browser menu, then Install app or Add to Home screen.</p></footer>
+<footer>Common training values. Your department's pump chart and SOPs come first.<p class="install">Install on iPhone: Share, then Add to Home Screen. On Android: browser menu, then Install app or Add to Home screen.</p><p>Version <span id="ver">1.1</span></p></footer>
+<div id="update" role="status" hidden><span>Update ready</span><button id="refresh">Refresh</button></div>
 <script>
 // Pure pump math, no page access
 const M={
@@ -307,6 +309,20 @@ const boot=d=>{try{if(!d?.S)d=JSON.parse(localStorage.getItem('pumpmath')||'{}')
 const h=window.claude?.hot;h?.ready?h.ready(boot):boot(h?.data);
 }
 </script><script>
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){
+ const sw=navigator.serviceWorker,bar=document.getElementById("update");
+ let tapped=false,last=Date.now();
+ sw.register("sw.js").then(reg=>{
+  // A waiting copy with one already in charge means an update, not a first install
+  const show=()=>{if(reg.waiting&&reg.active)bar.hidden=false};
+  const watch=w=>w&&w.addEventListener("statechange",show);
+  show();watch(reg.installing);
+  reg.addEventListener("updatefound",()=>watch(reg.installing));
+  document.getElementById("refresh").addEventListener("click",()=>{tapped=true;if(reg.waiting)reg.waiting.postMessage("refresh");else location.reload()});
+  // Installed apps can stay open for days, so look again when one comes back on screen
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-last>6e5){last=Date.now();reg.update().catch(()=>{})}});
+ }).catch(()=>{});
+ sw.addEventListener("controllerchange",()=>{if(tapped)location.reload()});
+}
 </script>
 </body></html>
